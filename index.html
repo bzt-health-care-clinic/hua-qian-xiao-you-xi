@@ -559,13 +559,91 @@
         .logo { font-size: 13px; }
         .restock-btn, .sort-sel { font-size: 12px; }
       }
-    </style>
+    .shopTools,.quick{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px}
+.shopTools{margin:8px 0;color:var(--ink-soft)}
+#vault{width:min(440px,94vw);border:none;border-radius:20px;padding:22px;background:var(--surface);color:var(--ink);line-height:1.55}
+#vault::backdrop{background:#20180f88}
+#vault h2{margin:0 0 10px}
+#vault .exit{float:right}
+.saveButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#vault button,.saveButtons label,.quick button,.shopTools button,#storageFlag,.quick select,.priceBox input{border-radius:13px;min-height:44px;border:1px solid var(--line);font:inherit;font-weight:600;background:var(--surface);color:var(--ink);padding:8px;cursor:pointer}
+#vaultNote,.warn{color:var(--brand);font-size:14px;font-weight:600}
+#vault #confirmLoad,#vault #exportFile{color:white;background:var(--brand)}
+.saveButtons label{position:relative;overflow:hidden;text-align:center}
+.saveButtons input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.saveButtons label:focus-within,:focus-visible{outline:3px solid #1681c9;outline-offset:2px}
+#storageFlag{font-size:12px}
+.quick{padding-top:6px;flex-wrap:nowrap}
+.quick select{min-width:0;flex:1}
+.quick button{white-space:nowrap}
+.priceBox{display:flex;align-items:center;gap:3px;min-width:0;flex:1.35}
+.priceBox input{font-size:16px;min-width:0;width:45%;flex:1;padding:4px;font-weight:400}
+#resultCount{font-size:13px;white-space:nowrap}
+#shopView .p-desc{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#shopView .p-name{font-size:16px;overflow-wrap:anywhere}
+#shopView .btn-cart,#shopView .btn-buy,#shopView .cat{min-height:44px}
+#shopView .hero{padding:13px 16px}
+#shopView .hero h1{font-size:19px}
+#shopView .hero-stats{margin-top:5px;gap:4px 13px}
+#shopView .p-actions{margin-top:auto;padding-top:8px}
+#shopView .toolbar{padding:5px 0 0}
+#shopView .cats{padding:6px 0}
+#shopView .thumb{cursor:pointer}
+@media(max-width:600px){
+#shopView .hero h1,.mode-tab.on-shop small{display:none}
+#shopView .hero-stats{font-size:12px}
+#shopView .hero-stats b{font-size:15px}
+#shopView .hero .progress-track{margin-top:6px}
+#shopView .hero .progress-note{margin-top:4px;font-size:13px}
+#shopView .p-actions{flex-wrap:wrap;gap:4px}
+#shopView .p-actions button{font-size:14px;padding:3px;white-space:nowrap;min-width:0}
+#shopView .p-meta{flex-wrap:wrap}
+#shopView .p-price-row{flex-wrap:wrap}
+.quick select{padding:2px;font-size:13px}
+#shopView .toolbar{top:58px}
+}
+@media(max-height:580px){#shopView .toolbar{position:static}}
+/* Keep the cart off products and prices on narrow screens. */
+@media(max-width:760px){
+  body:has(#shopView:not([hidden])) .topbar-in{padding-right:65px}
+  body:has(#shopView:not([hidden])) .cart-fab{right:12px;top:9px;width:44px;height:44px;font-size:21px;box-shadow:none}
+  .cart-fab .count{max-width:48px;overflow:hidden;font-size:11px;top:-7px;right:-8px}
+  .topbar-in:has(#storageFlag:not([hidden])) .logo{display:none}
+  .quick .priceBox input{font-variant-numeric:tabular-nums}
+  #shopView .p-meta span:last-child{display:none}
+  #shopView .p-meta{gap:4px}
+  #shopView .p-price-row{margin-top:5px}
+  #shopView .card-body{padding:10px;gap:5px}
+  #shopView .hero-stats span:nth-child(3){order:4}
+  #shopView .hero-stats{justify-content:space-between}
+  #shopView .p-name{line-height:1.42}
+  #shopView .search-row .sort-sel{max-width:100%}
+  #shopView .toolbar{top:var(--headH,63px)}
+}
+@media(max-width:355px){
+ body:has(#shopView:not([hidden])) .topbar-in .logo{display:none}
+ #resultCount{display:none}
+}
+@media(max-width:480px){
+ .quick:focus-within .priceBox:focus-within{flex:3.1}
+ .quick:focus-within .priceBox:focus-within input{font-size:16px}
+}
+#shopView .p-meta{font-size:12px}
+#shopView .p-name,#shopView .thumb{scroll-margin-top:280px}
+#shopView .p-actions button{scroll-margin:270px 0 16px}
+#shopView .p-name{cursor:pointer}
+#shopView .p-price small{font-size:13px}
+#shopView .btn-buy{font-weight:700}
+#shopView .priceBox input::-webkit-inner-spin-button{appearance:none}
+#shopView [hidden],#vault [hidden],#storageFlag[hidden]{display:none!important}
+#startOverlay .start-card{max-height:calc(100dvh - 32px);overflow:auto}
+</style>
   </head>
   <body>
     <header class="topbar">
       <div class="topbar-in">
         <div class="logo">买买买商城<small>BUY BUY BUY</small></div>
-        <button class="top-btn" id="ownedBtn" type="button">🧺 我的战利品</button>
+        <button class="top-btn" id="ownedBtn" type="button">战利品</button><button hidden id="storageFlag">存档</button>
         <div class="balance-pill" id="balancePill" title="我的金币余额">
           <span class="coin">金</span>
           <span>
@@ -580,13 +658,13 @@
     <div class="start-overlay" id="startOverlay">
       <div class="start-card">
         <div class="gift">🎁</div>
-        <h2>金币已到账！</h2>
-        <p>购物和抽卡分开给钱：购物金币 <b class="num">1,000,000</b>，抽卡金币 <b class="num">8,000,000</b>，各花各的，互不影响。<br />今天先从哪边开始爽？</p>
+        <h2>今天逛点什么？</h2>
+        <p id="resumeText"></p>
         <div class="start-opts">
           <button type="button" class="start-opt shop" id="chooseShop">
             <span class="ic">🛍️</span>
             <span class="t">去购物</span>
-            <span class="d">淘宝风商城 · 100 万购物金币<br />真实品牌好物随便买</span>
+            <span class="d"><span id="entrySave">购物进度自动保存</span><br />可导入、导出 JSON</span>
           </button>
           <button type="button" class="start-opt gacha" id="chooseGacha">
             <span class="ic">🎴</span>
@@ -604,9 +682,17 @@
       </nav>
 
       <section id="shopView">
-      <section class="hero">
-        <h1>🎉 一百万金币到账啦！</h1>
-        <p>今天你就是全场最豪的人。想买什么买什么，不看价格、不等打折、不凑满减——花光它，就是今天的任务。</p>
+      <div class="shopTools"><span id="saveState" role="status"></span><button id="saveOpen">存档与备份</button></div>
+<dialog id="vault" aria-labelledby="vaultTitle">
+<form method="dialog"><button class="exit">关闭</button></form><h2 id="vaultTitle">购物存档</h2>
+<p>自动保存在此浏览器，仅含购物进度。移动文件、换浏览器或清理数据前，请先导出。</p>
+<div class="saveButtons"><button id="exportFile">导出 JSON</button><label>导入 JSON<input id="importFile" type="file" accept=".json,application/json"></label>
+<button id="snapshot">手动备份</button><button id="readManual">读取手动备份</button>
+<button id="readAuto">读取上一版</button><button hidden id="refreshSave">重新载入</button><button hidden id="acceptRecovered">保留当前进度</button></div>
+<p role="status" id="vaultNote"></p><button id="confirmLoad" hidden>确认恢复</button></dialog>
+<section class="hero">
+        <h1>我的购物进度</h1>
+
         <div class="hero-stats">
           <span>已花 <b class="num" id="spentAmt">0</b> 金币</span>
           <span>已买 <b class="num" id="ownedCount">0</b> 件</span>
@@ -621,18 +707,21 @@
         <div class="search-row">
           <label class="search-box">
             <span aria-hidden="true">🔍</span>
-            <input id="searchInput" type="search" placeholder="搜搜想买的：跑车 / 口红 / 奶茶…" autocomplete="off" />
+            <input id="searchInput" type="search" placeholder="搜商品、品牌或角色" autocomplete="off" />
             <button class="search-go" id="searchGo" type="button">搜索</button>
           </label>
           <select class="sort-sel" id="sortSel" aria-label="排序">
-            <option value="hot">人气优先</option>
+            <option disabled value="shuffle">换一批推荐</option>
+          <option value="hot">人气优先</option>
             <option value="priceAsc">价格从低到高</option>
             <option value="priceDesc">价格从高到低</option>
           </select>
           <button class="restock-btn" id="shuffleBtn" type="button" title="换一批，看看不一样的宝贝；买过同类会优先推">🔀 换一批</button>
           <button class="restock-btn" id="restockBtn" type="button" title="把买过下架的宝贝重新上架">📦 补货上新</button>
         </div>
-        <nav class="cats" id="cats" aria-label="商品分类"></nav>
+        <div class="quick"><select id="series" aria-label="系列"><option value="">全部系列</option><option value="本家">明日方舟</option><option>终末地</option><option>原神</option><option>鸣潮</option><option>星穹铁道</option></select>
+<div class="priceBox"><input type=number inputmode=decimal min=0 step=0.01 id=minPrice placeholder="最低" aria-label="最低金币">至<input type=number min=0 step=0.01 inputmode=decimal id=maxPrice placeholder="最高" aria-label="最高金币"></div><button id="clearAll">重置</button><span id=resultCount role=status></span></div>
+<nav class="cats" id="cats" aria-label="商品分类"></nav>
       </div>
 
       <main class="grid" id="grid"></main>
@@ -1464,7 +1553,83 @@
         celebrated: {} // title thresholds toasted this round
       };
 
-      var byId = {};
+
+      // Import-only lookup. These IDs never enter PRODUCTS or the sale/stock lists.
+      var byId = Object.create(null);
+      var archived = new Set();
+      [
+        ["ef26-stand-cam", "终末地 · 卡缪 角色立牌", 50],
+        ["ef26-plush-cam", "终末地 · 卡缪 趴趴毛绒玩偶", 68],
+        ["ef26-mp3-cam", "终末地 · 卡缪 仿MP3双闪徽章", 20],
+        ["ef26-charm-cam", "终末地 · 卡缪 Q版亚克力多用挂件", 42],
+        ["ef26-towel-cam", "终末地 · 卡缪 速干毛巾", 55],
+        ["ef26-stand-m", "终末地 · 管理员（男） 角色立牌", 50],
+        ["ef26-plush-m", "终末地 · 管理员（男） 趴趴毛绒玩偶", 68],
+        ["ef26-mp3-m", "终末地 · 管理员（男） 仿MP3双闪徽章", 20],
+        ["ef26-charm-m", "终末地 · 管理员（男） Q版亚克力多用挂件", 42],
+        ["ef26-towel-m", "终末地 · 管理员（男） 速干毛巾", 55],
+        ["ef26-stand-f", "终末地 · 管理员（女） 角色立牌", 50],
+        ["ef26-plush-f", "终末地 · 管理员（女） 趴趴毛绒玩偶", 68],
+        ["ef26-mp3-f", "终末地 · 管理员（女） 仿MP3双闪徽章", 20],
+        ["ef26-charm-f", "终末地 · 管理员（女） Q版亚克力多用挂件", 42],
+        ["ef26-towel-f", "终末地 · 管理员（女） 速干毛巾", 55],
+        ["ef26-stand-peri", "终末地 · 佩丽卡 角色立牌", 50],
+        ["ef26-plush-peri", "终末地 · 佩丽卡 趴趴毛绒玩偶", 68],
+        ["ef26-mp3-peri", "终末地 · 佩丽卡 仿MP3双闪徽章", 20],
+        ["ef26-charm-peri", "终末地 · 佩丽卡 Q版亚克力多用挂件", 42],
+        ["ef26-towel-peri", "终末地 · 佩丽卡 速干毛巾", 55],
+        ["ef26-stand-zfy", "终末地 · 庄方宜 角色立牌", 50],
+        ["ef26-plush-zfy", "终末地 · 庄方宜 趴趴毛绒玩偶", 68],
+        ["ef26-mp3-zfy", "终末地 · 庄方宜 仿MP3双闪徽章", 20],
+        ["ef26-charm-zfy", "终末地 · 庄方宜 Q版亚克力多用挂件", 42],
+        ["ef26-towel-zfy", "终末地 · 庄方宜 速干毛巾", 55],
+        ["ef26-stand-jue", "终末地 · 诀 角色立牌", 50],
+        ["ef26-plush-jue", "终末地 · 诀 趴趴毛绒玩偶", 68],
+        ["ef26-mp3-jue", "终末地 · 诀 仿MP3双闪徽章", 20],
+        ["ef26-charm-jue", "终末地 · 诀 Q版亚克力多用挂件", 42],
+        ["ef26-towel-jue", "终末地 · 诀 速干毛巾", 55],
+        ["ef26-pass", "终末地 · 白名单凭证SP 整盒", 180],
+        ["ef26-badge", "终末地 · 盲盒徽章SP 整盒", 108],
+        ["ef26-photo", "终末地 · 庆典瞬间2026 仿拍立得小套组", 78],
+        ["ef26-pad", "终末地 · 嘉年华2026 鼠标垫", 60],
+        ["ef26-stick", "终末地 · 嘉年华2026 贴纸包", 25],
+        ["ef26-bag", "终末地 · 嘉年华2026 单肩包", 138],
+        ["ef26-ball", "终末地 · 文武双全 气球小套组", 69],
+        ["ef26-pillow", "终末地 · 山团团毛绒大抱枕 佩丽卡·盯", 118],
+        ["ak25-trip-amiya0", "明日方舟 · 阿米娅 奇迹之旅·杭州", 24],
+        ["ak25-trip-amiya1", "明日方舟 · 阿米娅 奇迹之旅·成都", 24],
+        ["ak25-trip-amiya2", "明日方舟 · 阿米娅 奇迹之旅·广州", 24],
+        ["ak25-trip-zuo0", "明日方舟 · 左乐 奇迹之旅·杭州", 24],
+        ["ak25-trip-zuo1", "明日方舟 · 左乐 奇迹之旅·成都", 24],
+        ["ak25-trip-zuo2", "明日方舟 · 左乐 奇迹之旅·广州", 24],
+        ["ak25-trip-rose0", "明日方舟 · 迷迭香 奇迹之旅·杭州", 24],
+        ["ak25-trip-rose1", "明日方舟 · 迷迭香 奇迹之旅·成都", 24],
+        ["ak25-trip-rose2", "明日方舟 · 迷迭香 奇迹之旅·广州", 24],
+        ["ak25-pad", "明日方舟 · 星语共愿 鼠标垫", 60],
+        ["ak25-paper", "明日方舟 · 星语共愿 贴纸包", 15],
+        ["ak25-closet", "明日方舟 · 阿米娅的衣橱 VOL.1", 298],
+        ["ak25-rabbit", "明日方舟 · 阿米娅 于万千宇宙之中 山山兔SP", 98],
+        ["ak25-cool", "明日方舟 · 山山兔 墨镜款毛绒挂件", 45],
+        ["ak25-shelf", "明日方舟 · GOGOGO 旋转亚克力展示架", 60],
+        ["ak25-tape", "明日方舟 · GOGOGO 透明胶带", 35],
+        ["ak25-gift", "明日方舟 · 星下祈愿 生日礼盒", 120],
+        ["ak25-mini", "明日方舟 · 阿米娅 寰宇独奏 MINI系列Q版手办", 218],
+        ["ak25-nap", "明日方舟 · 寰宇小憩 午睡抱枕", 60],
+        ["ak25-mid", "明日方舟 · 中号山山兔毛绒玩偶 阿米娅", 199],
+        ["ak25-small", "明日方舟 · 山山兔毛绒玩偶 阿米娅", 58],
+        ["ak25-sweet", "明日方舟 · 甜忆回响 亚克力挂件 阿米娅", 35],
+        ["ak25-sweetb", "明日方舟 · 甜忆回响 徽章 阿米娅", 18],
+        ["ak25-camp", "明日方舟 · 阿米娅 野趣拾光 角色亚克力立牌", 50],
+        ["ak25-art", "明日方舟 · 集成映射·野趣拾光 立体光栅画", 28],
+        ["ak25-stick", "明日方舟 · 集成映射·野趣拾光 贴纸包", 25],
+        ["ak25-campkey", "明日方舟 · 阿米娅 野趣拾光 Q版亚克力挂件", 38],
+        ["ak25-phone", "明日方舟 · 阿米娅 野趣拾光 山山兔毛绒手机背夹", 58],
+        ["ak25-flower", "明日方舟 · 阿米娅 时序花圃 角色亚克力立牌", 50],
+        ["ak25-magnet", "明日方舟 · 阿米娅 时序花圃 Q版冰箱贴", 35],
+      ].forEach(function ([id, name, price]) {
+        archived.add(id);
+        byId[id] = {id, name, price, cat:"二次元周边", emoji:"📦", bg:"var(--surface-2)"};
+      });
       PRODUCTS.forEach(function (p) { byId[p.id] = p; });
 
       function fmt(n) { return n.toLocaleString("zh-CN"); }
@@ -1498,6 +1663,7 @@
       function sizeConfetti() { confCanvas.width = window.innerWidth; confCanvas.height = window.innerHeight; }
       window.addEventListener("resize", sizeConfetti); sizeConfetti();
       function launchConfetti(n) {
+        if(state.mode==="shop"&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
         var colors = ["#ff5000", "#f5a623", "#ffd23d", "#1fae5f", "#ff7a9e", "#4da3ff"];
         for (var i = 0; i < (n || 90); i++) {
           confetti.push({
@@ -1564,8 +1730,216 @@
         var n = 0;
         Object.keys(state.cart).forEach(function (k) { n += state.cart[k]; });
         cartCount.style.display = n ? "grid" : "none";
-        cartCount.textContent = n;
+        cartCount.textContent = n>999?"999+":n;
       }
+
+// The gacha wallet, rolls and collection are deliberately outside this schema.
+const KEY="hua-qian.shop.v1", BAK=KEY+".backup", SAFE=KEY+".manual";
+const fields=['shopBalance','roundSpent','totalSpent','round','cart','owned','restocked'];
+const plain=o=>o!==null && typeof o==="object" && !Array.isArray(o) && Object.getPrototypeOf(o)===Object.prototype;
+const cents=n=>Math.round(n*100);
+const money=n=>cents(n)/100;
+const active=id=>Object.hasOwn(byId,id)&&!archived.has(id);
+const purchasable=id=>active(id)&&(!state.owned[id]||state.restocked[id]===true);
+const balanceData=()=>Object.fromEntries(fields.map(k=>[k,state[k]]));
+function validate(raw){
+  const doc=JSON.parse(raw);
+  function ok(cond){ if(!cond)throw Error("文件格式、编号或金额不匹配，未覆盖当前进度。"); }
+  ok(plain(doc));
+  const modern=Object.hasOwn(doc,"version");
+  if(modern)ok(doc.version===1 && doc.game==="hua-qian.shop");
+  const d=modern?doc.shop:doc;
+  ok(plain(d)&&fields.every(k=>Object.hasOwn(d,k)));
+  ok(Number.isSafeInteger(d.round)&&d.round>=1&&d.round<=1000000);
+  for(const k of ['roundSpent','shopBalance','totalSpent']){
+    ok(Number.isFinite(d[k])&&d[k]>=0&&Number.isSafeInteger(cents(d[k]))&&Math.abs(d[k]-money(d[k]))<0.00001);
+    d[k]=money(d[k]);
+  }
+  ok(cents(d.roundSpent)+cents(d.shopBalance)===100000000);
+  ok(cents(d.totalSpent)===(d.round-1)*100000000+cents(d.roundSpent));
+  let sum=0,cart=0;
+  for(const k of ['owned','cart','restocked']){
+    ok(plain(d[k]));
+    for(const [id,n] of Object.entries(d[k])){
+      ok(Object.hasOwn(byId,id));
+      if(k==='restocked'){ok(n===true&&Object.hasOwn(d.owned,id));continue}
+      ok(Number.isSafeInteger(n)&&n>=1&&n<=1000000000);
+      if(k==='owned')sum+=n*cents(byId[id].price);else cart+=n*cents(byId[id].price);
+    }
+  }
+  ok(Number.isSafeInteger(sum)&&Number.isSafeInteger(cart)&&sum===cents(d.totalSpent));
+  return Object.fromEntries(fields.map(k=>[k,d[k]]));
+}
+function encode(){return JSON.stringify({game:"hua-qian.shop",version:1,savedAt:new Date().toISOString(),shop:balanceData()})}
+function applyShop(d){
+  Object.assign(state,d);
+  state.celebrated={};
+  TITLES.forEach(t=>{if(t.at<=state.roundSpent)state.celebrated[t.at]=true});
+}
+let lastRaw=null,blocked=false,damaged=false,storeOK=true,pending=null;
+const vault=$("vault"), note=$("vaultNote");
+function statusLine(msg,warn=false){
+  $("saveState").textContent=msg;
+  $("saveState").classList.toggle("warn",warn);
+  $("storageFlag").hidden=!warn;
+  $("storageFlag").textContent=warn?"⚠ 存档":"存档";
+}
+function conflict(){
+  blocked=true;
+  statusLine("其他标签已更新，请先导出本页或重新载入",true);
+  note.textContent="另一个标签已修改存档，本页不会覆盖它。可先导出本页，再重新载入。";
+}
+function loadInitial(){
+  try{lastRaw=localStorage.getItem(KEY)}catch(e){storeOK=false;statusLine("浏览器禁用存储，请导出 JSON",true);return}
+  if(!lastRaw){ statusLine("购物进度自动保存");return }
+  try{applyShop(validate(lastRaw));statusLine("已恢复购物进度")}
+  catch(e){
+    damaged=true;
+    let backup=null;
+    for(const k of [BAK,SAFE]){try{backup=validate(localStorage.getItem(k));break}catch{}}
+    if(backup)applyShop(backup);
+    statusLine(backup?"主档损坏，已读取备份，待确认":"存档损坏，原档保留，请导入",true);
+  }
+}
+function writeSave(recover=false){
+  if(blocked||!storeOK||(damaged&&!recover))return false;
+  try{
+    const raw=encode();validate(raw);
+    if(localStorage.getItem(KEY)!==lastRaw){conflict();return false}
+    if(lastRaw){
+      if(damaged)localStorage.setItem(KEY+".damaged",lastRaw);
+      else localStorage.setItem(BAK,lastRaw);
+    }
+    localStorage.setItem(KEY,raw);
+    lastRaw=raw;damaged=false;statusLine("购物进度已保存");
+    return true;
+  }catch(e){statusLine("保存失败，请先导出 JSON",true);return false}
+}
+function saveShop(){writeSave()}
+window.addEventListener("storage",e=>{
+  if((e.key===KEY||e.key===null)&&localStorage.getItem(KEY)!==lastRaw)conflict();
+});
+function guard(){
+  if(storeOK&&!blocked){try{if(localStorage.getItem(KEY)!==lastRaw)conflict()}catch{storeOK=false;statusLine("无法存档，请导出 JSON",true)}}
+  if(blocked||damaged){openVault();return false}
+  return true;
+}
+function openVault(){
+  pending=null;$("confirmLoad").hidden=true;
+  note.textContent=blocked?"其他标签有新进度。本页已暂停写入，可先导出本页。":damaged?"原档损坏，自动写入已暂停。可恢复备份，或确认保留当前进度。":$("saveState").textContent;
+  $("acceptRecovered").hidden=!damaged||blocked;
+  $("refreshSave").hidden=!blocked;
+  $("snapshot").disabled=!storeOK||blocked||damaged;
+  $("readAuto").disabled=$("readManual").disabled=!storeOK||blocked;
+  $("importFile").disabled=blocked;
+  if(!vault.open)vault.showModal();
+}
+$("saveOpen").onclick=$("storageFlag").onclick=openVault;
+$("refreshSave").onclick=()=>location.reload();
+$("acceptRecovered").onclick=()=>{if(writeSave(true)){vault.close();checkEmpty()}};
+$("snapshot").onclick=()=>{
+  try{if(!guard())return;const raw=encode();validate(raw);localStorage.setItem(SAFE,raw);note.textContent="手动备份已保存，自动存档不会改动这份备份。"}
+  catch{note.textContent="备份失败，请导出 JSON。"}
+};
+function propose(raw){
+  pending=null;$("confirmLoad").hidden=true;
+  if(!raw){note.textContent="没有可用备份。";return}
+  try{
+    const d=validate(raw);
+    const idle=Object.keys(d.cart).filter(id=>!active(id)).length;
+    note.textContent="待恢复 · 第 "+d.round+" 轮，余额 "+fmt(d.shopBalance)+"，累计花费 "+fmt(d.totalSpent)+"，战利品 "+Object.values(d.owned).reduce((a,b)=>a+b,0)+" 件。"+(idle?idle+" 种暂不可买，结算会跳过。":"")+(storeOK?"确认后保留当前进度为上一版。":"仅在本次页面生效。");
+    pending=d;$("confirmLoad").hidden=false;
+  }catch{note.textContent="文件损坏、版本不支持或金额不符。当前进度未改动。"}
+}
+$("readAuto").onclick=()=>propose(localStorage.getItem(BAK));
+$("readManual").onclick=()=>propose(localStorage.getItem(SAFE));
+$("importFile").onchange=async function(){
+  const f=this.files[0];this.value=""; if(!f)return;
+  try{propose(f.size>2000000?"!":await f.text()||"!")}catch{propose("!")}
+};
+$("confirmLoad").onclick=()=>{
+  if(!pending||blocked)return;
+  const before=balanceData();
+  applyShop(pending);
+  if(storeOK&&!writeSave(true)){applyShop(before);note.textContent="未能写入，已保留原进度。";return}
+  pending=null;vault.close();closeSheets();renderStats(false);resetFilter();checkEmpty();
+};
+$("exportFile").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([encode()],{type:"application/json"}));
+  const a=document.createElement("a");a.download="花钱商城-"+Date.now()+".json";a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+function checkEmpty(){if(state.mode==="shop"&&state.shopBalance===0&&!damaged&&!blocked)showMoneyModal("shop")}
+loadInitial();
+
+const series=$("series"), min=$("minPrice"), max=$("maxPrice");
+function matches(p){
+  if(!active(p.id))return false;
+  const title=p.name+p.desc;
+  if(series.value==="本家"){
+    if(!title.includes("明日方舟")||title.includes("终末地"))return false;
+  } else if(series.value&&!title.includes(series.value))return false;
+  if((min.value&&p.price<Number(min.value))||(max.value&&p.price>Number(max.value)))return false;
+  const text=[p.name,p.desc,p.cat,p.tag].join(" ").toLowerCase();
+  return state.query.toLowerCase().split(/\s+/).every(t=>text.includes(t));
+}
+let anchor=null,menuY=0;
+function captureAnchor(card){
+  const list=[...grid.querySelectorAll(".card")];
+  const top=$("cats").getBoundingClientRect().bottom;
+  card=card||list.find(c=>c.getBoundingClientRect().top>=top-5);
+  if(!card||scrollY<5)return null;
+  return {id:card.dataset.sku,y:card.getBoundingClientRect().top,index:list.indexOf(card),count:list.length};
+}
+function returnHere(a){
+  if(!a)return;
+  const nodes=[...grid.querySelectorAll(".card")],target=nodes.find(c=>c.dataset.sku===a.id)||nodes[Math.min(a.index,nodes.length-1)];
+  if(target)window.scrollBy({top:target.getBoundingClientRect().top-a.y,behavior:"instant"});
+}
+function rebuild(a){
+  renderGrid();
+  if(a){
+    const all=visibleProducts();
+    const n=Math.max(a.count,all.findIndex(p=>p.id===a.id)+1);
+    while(nextBatch&&grid.children.length<n)nextBatch();
+    returnHere(a);
+  }
+}
+function resultsTop(){
+  const y=document.querySelector(".toolbar").offsetTop-document.querySelector(".topbar").offsetHeight;
+  if(scrollY>y+2)window.scrollTo({top:Math.max(0,document.querySelector(".hero").getBoundingClientRect().bottom+scrollY-document.querySelector(".topbar").offsetHeight),behavior:"instant"});
+}
+function resetOrder(){
+  state.shuffleOrder=null;
+  if(state.sort==="shuffle")state.sort="hot";
+  $("sortSel").value=state.sort;
+}
+function refreshResults(){
+  anchor=null;resetOrder();renderGrid();resultsTop()
+}
+function resetFilter(){
+  $("searchInput").value=state.query=series.value=min.value=max.value="";
+  state.cat="全部";state.sort="hot";renderCats();refreshResults();$("cats").scrollLeft=0;
+}
+$("clearAll").onclick=resetFilter;
+[series,min,max].forEach(el=>el.addEventListener("input",refreshResults));
+if ("scrollRestoration" in history) history.scrollRestoration="manual";
+function historyOpen(){
+  if(!history.state?.shopPanel){
+    try{history.pushState({shopPanel:true},"")}catch{}
+  }
+}
+window.addEventListener("popstate",()=>{if(scrim.classList.contains("show"))closeSheets(false,true)});
+function noteInactive(){
+  const excluded=Object.keys(state.cart).filter(id=>!purchasable(id));
+  if(excluded.length){
+    const n=document.createElement("div");n.className="warn";
+    n.textContent=excluded.length+" 种商品暂不可买，已排除，付款后仍保留在购物车。";
+    $("cartFoot").prepend(n);
+  }
+}
+if(window.ResizeObserver)new ResizeObserver(([e])=>{
+  $("shopView").style.setProperty("--headH",e.target.offsetHeight+"px")
+}).observe(document.querySelector(".topbar"));
 
       /* ---------- Render: categories & grid ---------- */
       function renderCats() {
@@ -1574,7 +1948,7 @@
           var b = document.createElement("button");
           b.type = "button"; b.className = "cat" + (state.cat === c ? " on" : "");
           b.textContent = c;
-          b.addEventListener("click", function () { state.cat = c; state.shuffleOrder = null; renderCats(); renderGrid(); });
+          b.addEventListener("click", function () { state.cat = c; renderCats(); refreshResults(); const activeCat=catsEl.querySelector(".on");catsEl.scrollLeft=activeCat.offsetLeft-catsEl.clientWidth/2+activeCat.offsetWidth/2; });
           catsEl.appendChild(b);
         });
       }
@@ -1582,7 +1956,7 @@
         var list = PRODUCTS.filter(function (p) {
           if (state.owned[p.id] && !state.restocked[p.id]) return false; // 买过的商品先刷掉，点补货上新可再刷出来
           if (state.cat !== "全部" && p.cat !== state.cat) return false;
-          if (state.query && (p.name + p.desc + p.cat).indexOf(state.query) === -1) return false;
+          if (!matches(p)) return false;
           return true;
         });
         if (state.sort === "priceAsc") list.sort(function (a, b) { return a.price - b.price; });
@@ -1624,6 +1998,7 @@
         return s;
       }
       function doShuffle() {
+        anchor=null; state.sort=$("sortSel").value="shuffle";
         state.shuffleOrder = null;
         var list = visibleProducts();
         var scored = list.map(function (p) {
@@ -1632,14 +2007,14 @@
         scored.sort(function (a, b) { return a.key - b.key; });
         state.shuffleOrder = scored.map(function (x) { return x.p.id; });
         renderGrid();
-        var boughtCount = Object.keys(state.owned).length;
+        resultsTop(); var boughtCount = Object.keys(state.owned).length;
         toast(boughtCount ? "🔀 换了一批～优先推了你买过的同类！" : "🔀 换了一批～看看有没有新喜欢的！");
       }
       $("shuffleBtn").addEventListener("click", doShuffle);
       var moreProducts = $("moreProducts");
       var nextBatch = null;
       var observer = window.IntersectionObserver && new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting && nextBatch) nextBatch();
+        if (entries[entries.length-1].isIntersecting && nextBatch) nextBatch();
       }, { rootMargin: "600px 0px" });
       moreProducts.onclick = function () { if (nextBatch) nextBatch(); };
       function renderGrid() {
@@ -1647,11 +2022,12 @@
         moreProducts.hidden = true;
         nextBatch = null;
         var list = visibleProducts();
+        $("resultCount").textContent=list.length+" 件";
         grid.innerHTML = "";
         if (!list.length) {
           var d = document.createElement("div");
           d.className = "empty";
-          d.textContent = "没找到这样东西，换个关键词试试～";
+          d.textContent = min.value && max.value && +min.value>+max.value ? "最低价高于最高价，请调整价格。" : "没有匹配的在售商品。可重置筛选或补货。";
           grid.appendChild(d);
           return;
         }
@@ -1667,7 +2043,7 @@
         nextBatch();
         function appendCard(p) {
           var card = document.createElement("article");
-          card.className = "card";
+          card.className = "card";card.dataset.sku=p.id;
           var ownedQty = state.owned[p.id] || 0;
           card.innerHTML =
             '<div class="thumb" style="background:' + p.bg + '">' + p.emoji +
@@ -1681,10 +2057,14 @@
               '<div class="p-meta"><span class="star">★ ' + p.rating + '</span><span>已售 ' + fmt(p.sold) + ' 件</span><span>包邮</span></div>' +
               '<div class="p-price-row"><span class="p-price num"><small>金币</small> ' + fmt(p.price) + '</span><span class="p-was num">' + fmt(p.was) + "</span></div>" +
               '<div class="p-actions">' +
-                '<button type="button" class="btn-cart">加入购物车</button>' +
-                '<button type="button" class="btn-buy">立即购买</button>' +
+                '<button type="button" class="btn-cart">加购</button>' +
+                '<button type="button" class="btn-buy">去结算</button>' +
               "</div>" +
             "</div>";
+          const face=card.querySelector(".thumb");
+          face.tabIndex=0;face.setAttribute("role","button");face.setAttribute("aria-label","查看"+p.name);
+          face.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();face.click()}};
+          card.addEventListener("click",e=>{if(!e.target.closest(".btn-cart"))anchor=captureAnchor(card)},true);
           card.querySelector(".btn-cart").addEventListener("click", function () { addToCart(p.id, 1); });
           card.querySelector(".btn-buy").addEventListener("click", function () { buyNow(p.id); });
           card.addEventListener("click", function (e) { if (e.target.closest("button")) return; openDetail(p.id); });
@@ -1695,18 +2075,20 @@
       /* ---------- Cart logic ---------- */
       function cartTotal() {
         var t = 0;
-        Object.keys(state.cart).forEach(function (k) { t += byId[k].price * state.cart[k]; });
-        return t;
+        Object.keys(state.cart).forEach(function (k) { if(purchasable(k))t += cents(byId[k].price) * state.cart[k]; });
+        return t/100;
       }
       function addToCart(id, qty) {
+        if(!guard()||!purchasable(id))return;
         state.cart[id] = (state.cart[id] || 0) + qty;
-        renderStats(false);
+        saveShop();renderStats(false);
         cartFab.classList.remove("bump"); void cartFab.offsetWidth; cartFab.classList.add("bump");
         toast("已加入购物车：" + byId[id].name);
       }
       function buyNow(id) {
+        if(!guard()||!purchasable(id))return;
         state.cart[id] = (state.cart[id] || 0) + 1;
-        renderStats(false);
+        saveShop();renderStats(false);
         openSheet("cart");
       }
       function renderCart() {
@@ -1732,36 +2114,40 @@
               '<span class="n num">' + qty + "</span>" +
               '<button type="button" data-act="inc" aria-label="增加">+</button>' +
             '</div><button type="button" class="cl-del">删除</button></div>';
-          line.querySelector('[data-act="inc"]').addEventListener("click", function () { state.cart[id]++; renderStats(false); renderCart(); });
+          line.querySelector('[data-act="inc"]').addEventListener("click", function () { if(!guard()||!purchasable(id))return;state.cart[id]++; saveShop();renderStats(false); renderCart(); });
           line.querySelector('[data-act="dec"]').addEventListener("click", function () {
-            state.cart[id]--;
+            if(!guard())return;state.cart[id]--;
             if (state.cart[id] <= 0) delete state.cart[id];
-            renderStats(false); renderCart();
+            saveShop();renderStats(false); renderCart();
           });
-          line.querySelector(".cl-del").addEventListener("click", function () { delete state.cart[id]; renderStats(false); renderCart(); });
+          line.querySelector(".cl-del").addEventListener("click", function () { if(!guard())return;delete state.cart[id]; saveShop();renderStats(false); renderCart(); });
+          if(!purchasable(id)){
+            line.querySelector(".qty").hidden=true;
+            line.querySelector(".cl-price").textContent=(archived.has(id)?"仅保留记录":"待补货")+" · 不计费 × "+qty;
+          }
           body.appendChild(line);
         });
         var total = cartTotal();
-        var afford = total <= state.shopBalance;
+        var afford = total>0 && total <= state.shopBalance;
         foot.innerHTML =
           '<div class="total-row"><span class="t">合计（免运费）</span><span class="v num">' + fmt(total) + ' 金币</span></div>' +
           '<button type="button" class="pay-btn" id="payBtn"' + (afford ? "" : " disabled") + ">" +
-            (afford ? "确认下单，花掉它！" : "金币不够啦，删减一点吧") + "</button>" +
+            (afford ? "确认下单，花掉它！" : total===0?"没有可结算商品":"金币不够啦，删减一点吧") + "</button>" +
           '<div class="foot-note">当前购物金币 ' + fmt(state.shopBalance) + ' · 虚拟下单，不花真钱</div>';
-        $("payBtn").addEventListener("click", checkout);
+        noteInactive(); $("payBtn").addEventListener("click", checkout);
       }
 
       function checkout() {
         var total = cartTotal();
-        if (!total || total > state.shopBalance) return;
-        var bought = Object.keys(state.cart).map(function (id) { return { p: byId[id], qty: state.cart[id] }; });
+        if (!total || total > state.shopBalance || !guard()) return;
+        var bought = Object.keys(state.cart).filter(purchasable).map(function (id) { return { p: byId[id], qty: state.cart[id] }; });
         bought.forEach(function (b) { state.owned[b.p.id] = (state.owned[b.p.id] || 0) + b.qty; delete state.restocked[b.p.id]; });
         spendCoins(total, "shop");
-        state.cart = {};
+        bought.forEach(b=>delete state.cart[b.p.id]);saveShop();
         coinSound();
         launchConfetti(110);
         renderStats(true);
-        renderGrid();
+        rebuild(anchor);
 
         var orderNo = "MM" + Date.now().toString().slice(-10);
         var body = $("cartBody"), foot = $("cartFoot");
@@ -1817,19 +2203,27 @@
 
       /* ---------- Sheets ---------- */
       function openSheet(which) {
+        if(!scrim.classList.contains("show")&&!anchor)anchor=captureAnchor();historyOpen();
         closeSheets(true);
         if (which === "cart") { renderCart(); $("cartSheet").classList.add("show"); }
         else { renderOwned(); $("ownedSheet").classList.add("show"); }
         scrim.classList.add("show");
       }
-      function closeSheets(keepScrim) {
+      function closeSheets(keepScrim,fromBack) {
+        const wasOpen=scrim.classList.contains("show");
         $("cartSheet").classList.remove("show");
         $("ownedSheet").classList.remove("show");
         $("detailSheet").classList.remove("show");
-        if (keepScrim !== true) scrim.classList.remove("show");
+        if (keepScrim !== true) {
+          scrim.classList.remove("show");
+          if(wasOpen){
+            returnHere(anchor);anchor=null;
+            if(!fromBack && history.state?.shopPanel)history.back();
+          }
+        }
       }
       /* ---------- Product detail ---------- */
-      function openDetail(id) {
+      function openDetail(id) {if(!active(id))return;historyOpen();
         var p = byId[id];
         if (!p) return;
         closeSheets(true);
@@ -1846,7 +2240,7 @@
         foot.innerHTML =
           '<div class="detail-actions">' +
             '<button type="button" class="btn-cart" id="detailBrowse">再逛逛</button>' +
-            '<button type="button" class="btn-buy" id="detailBuy">立即购买</button>' +
+            '<button type="button" class="btn-buy" id="detailBuy">去结算</button>' +
           "</div>";
         $("detailBuy").addEventListener("click", function () { buyNow(id); });
         $("detailBrowse").addEventListener("click", function () { closeSheets(); });
@@ -1860,26 +2254,24 @@
       document.querySelectorAll("[data-close]").forEach(function (b) {
         b.addEventListener("click", function () { closeSheets(); });
       });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheets(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !vault.open) closeSheets(); });
 
       /* ---------- Search / sort ---------- */
       function doSearch() {
-        state.query = $("searchInput").value.trim();
-        state.shuffleOrder = null;
-        renderGrid();
+        state.query = $("searchInput").value.trim();refreshResults();
       }
       $("searchGo").addEventListener("click", doSearch);
       $("searchInput").addEventListener("input", doSearch);
       $("searchInput").addEventListener("keydown", function (e) { if (e.key === "Enter") doSearch(); });
-      $("sortSel").addEventListener("change", function () { state.sort = this.value; state.shuffleOrder = null; renderGrid(); });
+      $("sortSel").addEventListener("change", function () { state.sort = this.value;refreshResults(); });
 
       /* ---------- 补货上新：把买过下架的宝贝重新上架 ---------- */
       function restockShop() {
-        state.shuffleOrder = null;
-        var hidden = Object.keys(state.owned).filter(function (id) { return !state.restocked[id]; });
+        if(!guard())return;
+        var hidden = Object.keys(state.owned).filter(function (id) { return active(id)&&!state.restocked[id]; });
         if (!hidden.length) { toast("暂时没有可补货的宝贝，先去买买买吧～"); return; }
         hidden.forEach(function (id) { state.restocked[id] = true; });
-        renderGrid();
+        saveShop();refreshResults();
         toast("📦 补货上新！之前买过的宝贝又回来了～");
       }
       $("restockBtn").addEventListener("click", restockShop);
@@ -1900,7 +2292,7 @@
         } else {
           state.shopBalance += START_BALANCE;
           state.roundSpent = 0;
-          state.round += 1;
+          state.round += 1;saveShop();
           state.celebrated = {};
           toast("💰 新的一百万购物金币到账！第 " + state.round + " 轮快乐开始", true);
         }
@@ -1909,7 +2301,8 @@
         renderStats(true);
       }
       $("moneyModalBtn").addEventListener("click", function () {
-        var mode = moneyModalFor || state.mode;
+        if(!moneyModalFor)return;var mode = moneyModalFor;
+        if(mode==="shop"&&(state.shopBalance!==0||!guard()))return;
         moneyModalFor = null;
         $("moneyModal").hidden = true;
         refillCoins(mode);
@@ -1922,18 +2315,18 @@
           renderStats(true);
           if (state.gachaBalance <= 0) setTimeout(function () { showMoneyModal("gacha"); }, 1400);
         } else {
-          state.shopBalance -= amount;
-          state.roundSpent += amount;
-          state.totalSpent += amount;
+          state.shopBalance = money(state.shopBalance-amount);
+          state.roundSpent = money(state.roundSpent+amount);
+          state.totalSpent = money(state.totalSpent+amount);
           renderStats(true);
           checkTitles();
-          if (state.shopBalance <= 0) setTimeout(function () { closeSheets(); showMoneyModal("shop"); }, 1800);
+          if (state.shopBalance <= 0) setTimeout(function () { if(state.mode==="shop"&&state.shopBalance===0){closeSheets();checkEmpty()} }, 1800);
         }
       }
 
       /* ---------- Mode switching ---------- */
       function setMode(mode, scroll) {
-        state.mode = mode;
+        if(state.mode==="shop"&&mode!=="shop")menuY=scrollY;state.mode = mode;
         if (mode === "shop" && !grid.childElementCount) renderGrid();
         if (mode === "gacha" && !$("gbArt").hasAttribute("src")) {
           setBanner("minghe");
@@ -1946,15 +2339,15 @@
         cartFab.style.display = mode === "shop" ? "grid" : "none";
         $("ownedBtn").style.display = mode === "shop" ? "" : "none";
         renderStats(false);
-        if (scroll !== false) window.scrollTo({ top: 0, behavior: "smooth" });
+        if(mode==="shop"){window.scrollTo({top:menuY,behavior:"instant"});checkEmpty()}else if(scroll!==false)window.scrollTo({top:0,behavior:"smooth"});
       }
       $("tabShop").addEventListener("click", function () { setMode("shop"); });
       $("tabGacha").addEventListener("click", function () { setMode("gacha"); });
       $("chooseShop").addEventListener("click", function () {
-        $("startOverlay").style.display = "none"; setMode("shop"); launchConfetti(50);
+        $("startOverlay").style.display = "none"; document.querySelector(".wrap").inert=false;document.querySelector(".topbar").inert=false;cartFab.inert=false;setMode("shop"); launchConfetti(50);
       });
       $("chooseGacha").addEventListener("click", function () {
-        $("startOverlay").style.display = "none"; setMode("gacha"); launchConfetti(50);
+        $("startOverlay").style.display = "none"; document.querySelector(".wrap").inert=false;document.querySelector(".topbar").inert=false;cartFab.inert=false;setMode("gacha"); launchConfetti(50);
       });
 
       /* ---------- Gacha: Minghe limited banner ---------- */
@@ -2171,7 +2564,10 @@
       /* ---------- Init ---------- */
       renderCats();
       renderStats(false);
-      setTimeout(function () { toast("💰 购物 100 万 + 抽卡 800 万已到账，随便花！", true); }, 500);
+      $("resumeText").textContent="第 "+state.round+" 轮 · 购物金币 "+fmt(state.shopBalance)+"。抽卡金币独立计算。";
+      document.querySelector(".wrap").inert=true;document.querySelector(".topbar").inert=true;cartFab.inert=true;
+      $("entrySave").textContent=$("saveState").textContent;
+      $("chooseShop").focus({preventScroll:true});
     </script>
   </body>
 </html>
