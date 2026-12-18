@@ -217,12 +217,9 @@
       .card-body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
       .p-name { font-size: 15px; font-weight: 700; line-height: 1.35; }
       .p-desc { font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
-      .p-meta { font-size: 11px; color: var(--ink-soft); display: flex; gap: 8px; align-items: center; }
-      .p-meta .star { color: var(--gold); font-weight: 700; }
       .p-price-row { margin-top: auto; display: flex; align-items: baseline; gap: 6px; }
       .p-price { color: var(--brand); font-weight: 800; font-size: 21px; }
       .p-price small { font-size: 12px; font-weight: 700; }
-      .p-was { color: var(--ink-soft); font-size: 12px; text-decoration: line-through; }
       .p-actions { display: flex; gap: 8px; margin-top: 8px; }
       .btn-cart {
         flex: 1; border: 1.5px solid var(--brand); color: var(--brand);
@@ -243,11 +240,9 @@
       .detail-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
       .detail-name { font-size: 19px; font-weight: 800; margin: 14px 2px 6px; line-height: 1.4; }
       .detail-cat { display: inline-block; background: var(--brand-soft); color: var(--brand); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
-      .detail-meta { display: flex; gap: 12px; flex-wrap: wrap; color: var(--ink-soft); font-size: 13px; margin: 8px 2px; }
       .detail-desc { font-size: 14px; line-height: 1.6; color: var(--ink); margin: 10px 2px; }
       .detail-price-row { display: flex; align-items: baseline; gap: 10px; margin: 12px 2px 4px; }
       .detail-price { font-size: 24px; font-weight: 800; color: var(--brand); }
-      .detail-was { font-size: 13px; color: var(--ink-soft); text-decoration: line-through; }
       .detail-actions { display: flex; gap: 10px; }
       .detail-actions .btn-cart, .detail-actions .btn-buy { flex: 1; }
 
@@ -597,7 +592,6 @@
 #shopView .hero .progress-note{margin-top:4px;font-size:13px}
 #shopView .p-actions{flex-wrap:wrap;gap:4px}
 #shopView .p-actions button{font-size:14px;padding:3px;white-space:nowrap;min-width:0}
-#shopView .p-meta{flex-wrap:wrap}
 #shopView .p-price-row{flex-wrap:wrap}
 .quick select{padding:2px;font-size:13px}
 #shopView .toolbar{top:58px}
@@ -610,8 +604,6 @@
   .cart-fab .count{max-width:48px;overflow:hidden;font-size:11px;top:-7px;right:-8px}
   .topbar-in:has(#storageFlag:not([hidden])) .logo{display:none}
   .quick .priceBox input{font-variant-numeric:tabular-nums}
-  #shopView .p-meta span:last-child{display:none}
-  #shopView .p-meta{gap:4px}
   #shopView .p-price-row{margin-top:5px}
   #shopView .card-body{padding:10px;gap:5px}
   #shopView .hero-stats span:nth-child(3){order:4}
@@ -628,7 +620,6 @@
  .quick:focus-within .priceBox:focus-within{flex:3.1}
  .quick:focus-within .priceBox:focus-within input{font-size:16px}
 }
-#shopView .p-meta{font-size:12px}
 #shopView .p-name,#shopView .thumb{scroll-margin-top:280px}
 #shopView .p-actions button{scroll-margin:270px 0 16px}
 #shopView .p-name{cursor:pointer}
@@ -2017,6 +2008,13 @@ if(window.ResizeObserver)new ResizeObserver(([e])=>{
         if (entries[entries.length-1].isIntersecting && nextBatch) nextBatch();
       }, { rootMargin: "600px 0px" });
       moreProducts.onclick = function () { if (nextBatch) nextBatch(); };
+      // Only show descriptive category, series and shop labels. Preset catalog
+      // comparisons and marketing tags do not indicate a live promotion.
+      const productLabels = new Set([
+        "明日方舟", "终末地", "次元依", "喵屋小铺", "兔兔集装箱", "悠窝窝", "漫囧",
+        "初兽猫", "三分妄想", "米哈游", "花与珍珠匣", "猫次元", "卡缪专区", "阿达希尔专区",
+        "日牌", "大件", "盲盒", "日抛", "漫展", "拼豆", "流麻", "流麻材料", "滴胶", "痛包材料"
+      ]);
       function renderGrid() {
         if (observer) observer.disconnect();
         moreProducts.hidden = true;
@@ -2048,14 +2046,13 @@ if(window.ResizeObserver)new ResizeObserver(([e])=>{
           card.innerHTML =
             '<div class="thumb" style="background:' + p.bg + '">' + p.emoji +
               (p.img ? '<img class="photo" src="' + preview(p.img) + '" alt="' + p.name + '" loading="lazy" onerror="this.remove()" />' : "") +
-              (p.tag ? '<span class="tag">' + p.tag + "</span>" : "") +
+              (productLabels.has(p.tag) ? '<span class="tag">' + p.tag + "</span>" : "") +
               (ownedQty ? '<span class="owned-badge">已拥有 ×' + ownedQty + "</span>" : "") +
             "</div>" +
             '<div class="card-body">' +
               '<div class="p-name">' + p.name + "</div>" +
               '<div class="p-desc">' + p.desc + "</div>" +
-              '<div class="p-meta"><span class="star">★ ' + p.rating + '</span><span>已售 ' + fmt(p.sold) + ' 件</span><span>包邮</span></div>' +
-              '<div class="p-price-row"><span class="p-price num"><small>金币</small> ' + fmt(p.price) + '</span><span class="p-was num">' + fmt(p.was) + "</span></div>" +
+              '<div class="p-price-row"><span class="p-price num"><small>金币</small> ' + fmt(p.price) + "</span></div>" +
               '<div class="p-actions">' +
                 '<button type="button" class="btn-cart">加购</button>' +
                 '<button type="button" class="btn-buy">去结算</button>' +
@@ -2130,7 +2127,7 @@ if(window.ResizeObserver)new ResizeObserver(([e])=>{
         var total = cartTotal();
         var afford = total>0 && total <= state.shopBalance;
         foot.innerHTML =
-          '<div class="total-row"><span class="t">合计（免运费）</span><span class="v num">' + fmt(total) + ' 金币</span></div>' +
+          '<div class="total-row"><span class="t">合计</span><span class="v num">' + fmt(total) + ' 金币</span></div>' +
           '<button type="button" class="pay-btn" id="payBtn"' + (afford ? "" : " disabled") + ">" +
             (afford ? "确认下单，花掉它！" : total===0?"没有可结算商品":"金币不够啦，删减一点吧") + "</button>" +
           '<div class="foot-note">当前购物金币 ' + fmt(state.shopBalance) + ' · 虚拟下单，不花真钱</div>';
@@ -2234,9 +2231,8 @@ if(window.ResizeObserver)new ResizeObserver(([e])=>{
           "</div>" +
           '<div class="detail-name">' + p.name + "</div>" +
           '<div><span class="detail-cat">' + p.cat + "</span></div>" +
-          '<div class="detail-meta"><span class="star">★ ' + p.rating + "</span><span>已售 " + fmt(p.sold) + " 件</span><span>包邮</span></div>" +
           '<div class="detail-desc">' + p.desc + "</div>" +
-          '<div class="detail-price-row"><span class="detail-price num"><small>金币</small> ' + fmt(p.price) + '</span><span class="detail-was num">' + fmt(p.was) + "</span></div>";
+          '<div class="detail-price-row"><span class="detail-price num"><small>金币</small> ' + fmt(p.price) + "</span></div>";
         foot.innerHTML =
           '<div class="detail-actions">' +
             '<button type="button" class="btn-cart" id="detailBrowse">再逛逛</button>' +
